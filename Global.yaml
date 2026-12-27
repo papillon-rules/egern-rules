@@ -1,0 +1,28 @@
+domain_suffix_set:
+- x.com
+- twitter.com
+- twimg.com
+- t.co
+- discord.com
+- discord.gg
+- discord.media
+- discordapp.com
+- discordapp.net
+- tik-tokapi.com
+- muscdn.com
+- musical.ly
+- ttwstatic.com
+- ttlivecdn.com
+- ttoverseaus.net
+- spotify.com
+- scdn.co
+- spotifycdn.com
+- github.com
+- githubusercontent.com
+- githubassets.com
+- github.io
+- paypal.com
+- paypalobjects.com
+- speedtest.net
+domain_keyword_set:
+- tiktok

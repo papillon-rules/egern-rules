@@ -1,0 +1,12 @@
+domain_suffix_set:
+- youtube.com
+- youtu.be
+- yt.be
+- youtubekids.com
+- youtube-nocookie.com
+- googlevideo.com
+- ytimg.com
+- ggpht.com
+domain_set:
+- youtubei.googleapis.com
+- youtube.googleapis.com
