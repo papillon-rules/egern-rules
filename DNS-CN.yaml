@@ -1,0 +1,20 @@
+domain_suffix_set:
+- apple.com
+- apple.co
+- icloud.com
+- icloud-content.com
+- cdn-apple.com
+- aaplimg.com
+- mzstatic.com
+- itunes.com
+- me.com
+domain_set:
+- ocsp.digicert.com
+- crl3.digicert.com
+- crl4.digicert.com
+- ocsp.entrust.net
+- crl.entrust.net
+- ocsp.sectigo.com
+- crl.sectigo.com
+- ocsp.usertrust.com
+- crl.usertrust.com
