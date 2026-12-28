@@ -28,8 +28,8 @@ dns:
   - domain_suffix: {match: lan, value: 192.168.50.1}
   - domain_suffix: {match: home.arpa, value: 192.168.50.1}
   - domain_regex: {match: '^[^.]+$', value: system}
-  - proxy_rule_set: {match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/DNS-Google.yaml', value: Google, update_interval: 86400}
-  - proxy_rule_set: {match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/DNS-CN.yaml', value: Alidns, update_interval: 86400}
+  - proxy_rule_set: {match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/DNS-Google.yaml', value: Google, update_interval: 86400}
+  - proxy_rule_set: {match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/DNS-CN.yaml', value: Alidns, update_interval: 86400}
   - domain_suffix: {match: cn, value: Alidns}
   - proxy_rule_set: {match: 'https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt', value: Alidns, update_interval: 86400}
   - domain_suffix: {match: private.example.org, value: Alidns}
@@ -173,17 +173,17 @@ rules:
 - ip_cidr6: {match: '::1/128', policy: DIRECT, no_resolve: true}
 - ip_cidr6: {match: 'fc00::/7', policy: DIRECT, no_resolve: true}
 - ip_cidr6: {match: 'fe80::/10', policy: DIRECT, no_resolve: true}
-- rule_set: {name: Cert-Apple, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/Cert-Apple.yaml', policy: Apple, update_interval: 86400}
-- rule_set: {name: Cert-Direct, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/Cert-Direct.yaml', policy: DIRECT, update_interval: 86400}
+- rule_set: {name: Cert-Apple, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Cert-Apple.yaml', policy: Apple, update_interval: 86400}
+- rule_set: {name: Cert-Direct, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Cert-Direct.yaml', policy: DIRECT, update_interval: 86400}
 - rule_set: {name: Sukka Reject Base, match: 'https://ruleset.skk.moe/List/domainset/reject.conf', policy: REJECT, update_interval: 86400}
 - rule_set: {name: Sukka Reject Non-IP, match: 'https://ruleset.skk.moe/List/non_ip/reject.conf', policy: REJECT, update_interval: 86400}
-- rule_set: {name: AI, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/AI.yaml', policy: AI专线, update_interval: 86400}
-- rule_set: {name: YouTube, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/YouTube.yaml', policy: YouTube, update_interval: 86400}
+- rule_set: {name: AI, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/AI.yaml', policy: AI专线, update_interval: 86400}
+- rule_set: {name: YouTube, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/YouTube.yaml', policy: YouTube, update_interval: 86400}
 - domain: {match: discord-attachments-uploads-prd.storage.googleapis.com, policy: 全球加速}
-- rule_set: {name: Google, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/Google.yaml', policy: Google, update_interval: 86400}
-- rule_set: {name: Telegram, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/Telegram.yaml', policy: Telegram, update_interval: 86400}
-- rule_set: {name: Global, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/Global.yaml', policy: 全球加速, update_interval: 86400}
-- rule_set: {name: Apple, match: 'https://cdn.jsdelivr.net/gh/papillon-rules/egern-rules@main/Apple.yaml', policy: Apple, update_interval: 86400}
+- rule_set: {name: Google, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Google.yaml', policy: Google, update_interval: 86400}
+- rule_set: {name: Telegram, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Telegram.yaml', policy: Telegram, update_interval: 86400}
+- rule_set: {name: Global, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Global.yaml', policy: 全球加速, update_interval: 86400}
+- rule_set: {name: Apple, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Apple.yaml', policy: Apple, update_interval: 86400}
 - domain_suffix: {match: private.example.org, policy: DIRECT}
 - rule_set: {match: 'https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt', policy: DIRECT, update_interval: 86400}
 - rule_set: {match: 'https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt', policy: 全球加速, update_interval: 86400}
