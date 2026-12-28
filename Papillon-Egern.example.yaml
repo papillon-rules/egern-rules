@@ -1,0 +1,206 @@
+# 脱敏示例：占位符需换成自己的值，不能直接使用
+ipv6: false
+vif_only: false
+block_quic: false
+close_connections_on_policy_change: false
+hijack_dns:
+- '*'
+proxy_latency_test_url: http://www.gstatic.com/generate_204
+direct_latency_test_url: http://connectivitycheck.platform.hicloud.com/generate_204
+dns:
+  bootstrap:
+  - 223.5.5.5
+  - 119.29.29.29
+  upstreams:
+    Global:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+    Google:
+    - https://8.8.8.8/dns-query
+    - https://8.8.4.4/dns-query
+    Alidns:
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+  proxy_nameservers:
+  - https://223.5.5.5/dns-query
+  - https://223.6.6.6/dns-query
+  forward:
+  - domain_suffix: {match: lan, value: 192.168.50.1}
+  - domain_suffix: {match: home.arpa, value: 192.168.50.1}
+  - domain_regex: {match: '^[^.]+$', value: system}
+  - proxy_rule_set: {match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/DNS-Google.yaml', value: Google, update_interval: 86400}
+  - proxy_rule_set: {match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/DNS-CN.yaml', value: Alidns, update_interval: 86400}
+  - domain_suffix: {match: cn, value: Alidns}
+  - proxy_rule_set: {match: 'https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt', value: Alidns, update_interval: 86400}
+  - domain_suffix: {match: private.example.org, value: Alidns}
+  - domain_wildcard: {match: '*', value: Global}
+  hosts:
+    router.asus.com: 192.168.50.1
+    asusrouter.com: 192.168.50.1
+    www.asusrouter.com: 192.168.50.1
+bypass_tunnel_proxy:
+- 127.0.0.1
+- localhost
+- '*.local'
+real_ip_domains:
+- dns.msftncsi.com
+- '*.srv.nintendo.net'
+- '*.stun.playstation.net'
+- xbox.*.microsoft.com
+- '*.xboxlive.com'
+- '*.turn.twilio.com'
+- '*.stun.twilio.com'
+- stun.syncthing.net
+- stun.*
+- lancache.steamcontent.com
+- time.*.com
+- time.*.gov
+- time.*.apple.com
+- '*.lan'
+- '*.home.arpa'
+- '*.push.apple.com'
+proxies:
+- anytls:
+    name: Node V4
+    server: YOUR_SERVER_IPV4
+    port: 443
+    password: YOUR_PASSWORD
+    sni: example.com
+    skip_tls_verify: true
+    udp_relay: true
+    block_quic: true
+- anytls:
+    name: Node V6
+    server: YOUR_SERVER_IPV6
+    port: 443
+    password: YOUR_PASSWORD
+    sni: example.com
+    skip_tls_verify: true
+    udp_relay: true
+    block_quic: true
+- tailscale:
+    name: Tailscale
+    interactive_login: true
+    hostname: my-phone
+    derp_only: false
+    auto_add_magic_dns_rule: true
+    prefer_ipv6: false
+    accept_incoming: false
+    advertise_exit_node: false
+policy_groups:
+- conditional:
+    name: GoHome
+    rules:
+    - ssid: {match: HOME_WIFI_5G, policy: DIRECT}
+    - ssid: {match: HOME_WIFI, policy: DIRECT}
+    default_policy: Tailscale
+    icon: https://raw.githubusercontent.com/Valiumlove/lanxu-icons/main/icons/orz3-mini-color/China.png
+    hidden: false
+- smart:
+    name: Node Smart
+    policies:
+    - Node V4
+    - Node V6
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+- select:
+    name: Apple
+    policies:
+    - DIRECT
+    - Node Smart
+    icon: https://raw.githubusercontent.com/Valiumlove/lanxu-icons/main/icons/qure-color/Apple.png
+- select:
+    name: 全球加速
+    policies:
+    - Node Smart
+    - Node V4
+    - Node V6
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+- select:
+    name: YouTube
+    policies:
+    - Node Smart
+    - Node V4
+    - Node V6
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+- select:
+    name: Telegram
+    policies:
+    - Node Smart
+    - Node V4
+    - Node V6
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
+- select:
+    name: Google
+    policies:
+    - Node Smart
+    - Node V4
+    - Node V6
+    icon: https://raw.githubusercontent.com/Valiumlove/lanxu-icons/main/icons/orz3-mini-color/Google.png
+- select:
+    name: AI专线
+    policies:
+    - Node V4
+    - Node V6
+    - Node Smart
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Static.png
+rules:
+- ip_cidr: {match: 1.1.1.1/32, policy: 全球加速, no_resolve: true}
+- ip_cidr: {match: 8.8.8.8/32, policy: 全球加速, no_resolve: true}
+- ip_cidr: {match: 8.8.4.4/32, policy: 全球加速, no_resolve: true}
+- ip_cidr: {match: 223.5.5.5/32, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 223.6.6.6/32, policy: DIRECT, no_resolve: true}
+- domain: {match: dns.alidns.com, policy: DIRECT}
+- domain: {match: raw.githubusercontent.com, policy: 全球加速}
+- domain_suffix: {match: push.apple.com, policy: DIRECT}
+- domain: {match: captive.apple.com, policy: DIRECT}
+- domain: {match: router.asus.com, policy: GoHome}
+- domain_suffix: {match: asusrouter.com, policy: GoHome}
+- ip_cidr: {match: 192.168.50.0/24, policy: GoHome, no_resolve: true}
+- domain_suffix: {match: lan, policy: GoHome}
+- domain_suffix: {match: home.arpa, policy: GoHome}
+- domain_suffix: {match: local, policy: DIRECT}
+- domain_regex: {match: '^[^.]+$', policy: DIRECT}
+- ip_cidr: {match: 0.0.0.0/8, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 10.0.0.0/8, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 100.64.0.0/10, policy: Tailscale, no_resolve: true}
+- ip_cidr: {match: 127.0.0.0/8, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 169.254.0.0/16, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 172.16.0.0/12, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 192.0.0.0/24, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 192.0.2.0/24, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 192.168.0.0/16, policy: DIRECT, no_resolve: true}
+- ip_cidr: {match: 224.0.0.0/4, policy: DIRECT, no_resolve: true}
+- ip_cidr6: {match: '::1/128', policy: DIRECT, no_resolve: true}
+- ip_cidr6: {match: 'fc00::/7', policy: DIRECT, no_resolve: true}
+- ip_cidr6: {match: 'fe80::/10', policy: DIRECT, no_resolve: true}
+- rule_set: {name: Cert-Apple, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Cert-Apple.yaml', policy: Apple, update_interval: 86400}
+- rule_set: {name: Cert-Direct, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Cert-Direct.yaml', policy: DIRECT, update_interval: 86400}
+- rule_set: {name: Sukka Reject Base, match: 'https://ruleset.skk.moe/List/domainset/reject.conf', policy: REJECT, update_interval: 86400}
+- rule_set: {name: Sukka Reject Non-IP, match: 'https://ruleset.skk.moe/List/non_ip/reject.conf', policy: REJECT, update_interval: 86400}
+- rule_set: {name: AI, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/AI.yaml', policy: AI专线, update_interval: 86400}
+- rule_set: {name: YouTube, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/YouTube.yaml', policy: YouTube, update_interval: 86400}
+- domain: {match: discord-attachments-uploads-prd.storage.googleapis.com, policy: 全球加速}
+- rule_set: {name: Google, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Google.yaml', policy: Google, update_interval: 86400}
+- rule_set: {name: Telegram, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Telegram.yaml', policy: Telegram, update_interval: 86400}
+- rule_set: {name: Global, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Global.yaml', policy: 全球加速, update_interval: 86400}
+- rule_set: {name: Apple, match: 'https://raw.githubusercontent.com/papillon-rules/egern-rules/main/Apple.yaml', policy: Apple, update_interval: 86400}
+- domain_suffix: {match: private.example.org, policy: DIRECT}
+- rule_set: {match: 'https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt', policy: DIRECT, update_interval: 86400}
+- rule_set: {match: 'https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt', policy: 全球加速, update_interval: 86400}
+- ip_cidr: {match: 192.168.50.0/24, policy: GoHome}
+- ip_cidr: {match: 0.0.0.0/8, policy: DIRECT}
+- ip_cidr: {match: 10.0.0.0/8, policy: DIRECT}
+- ip_cidr: {match: 100.64.0.0/10, policy: Tailscale}
+- ip_cidr: {match: 127.0.0.0/8, policy: DIRECT}
+- ip_cidr: {match: 169.254.0.0/16, policy: DIRECT}
+- ip_cidr: {match: 172.16.0.0/12, policy: DIRECT}
+- ip_cidr: {match: 192.0.0.0/24, policy: DIRECT}
+- ip_cidr: {match: 192.0.2.0/24, policy: DIRECT}
+- ip_cidr: {match: 192.168.0.0/16, policy: DIRECT}
+- ip_cidr: {match: 224.0.0.0/4, policy: DIRECT}
+- ip_cidr6: {match: '::1/128', policy: DIRECT}
+- ip_cidr6: {match: 'fc00::/7', policy: DIRECT}
+- ip_cidr6: {match: 'fe80::/10', policy: DIRECT}
+- geoip: {match: CN, policy: DIRECT}
+- default:
+    policy: 全球加速
