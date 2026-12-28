@@ -97,6 +97,8 @@ DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,poe.com
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,graph.meta.com
 DOMAIN-SUFFIX,mistral.ai
 # Apple Intelligence
 DOMAIN-KEYWORD,apple-relay
