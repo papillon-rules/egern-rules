@@ -1,0 +1,180 @@
+name: HTTPDNS拦截
+description: 拦截常见HTTPDNS与IP解析路径，放行微信/支付宝/淘宝核心域名，无MITM
+rules:
+- domain:
+    match: yyapp-httpdns.gslb.yy.com
+    policy: REJECT
+- domain:
+    match: union-httpdns.gslb.yy.com
+    policy: REJECT
+- domain:
+    match: yuyin-httpdns.gslb.yy.com
+    policy: REJECT
+- domain:
+    match: httpdns-v6.gslb.yy.com
+    policy: REJECT
+- domain:
+    match: dns2.q2cdn.com
+    policy: REJECT
+- domain:
+    match: httpdns.kg.qq.com
+    policy: REJECT
+- domain:
+    match: ucdc.upaas.quark.cn
+    policy: REJECT
+- domain:
+    match: xpis-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: pre-xpis-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: xpis-tel-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: xpis-mob-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: httpdns.cctv.com
+    policy: REJECT
+- domain:
+    match: httpdns-browser.platform.dbankcloud.cn
+    policy: REJECT
+- domain:
+    match: httpdns.huaweicloud.com
+    policy: REJECT
+- domain:
+    match: httpdns.c.cdnhwc2.com
+    policy: REJECT
+- domain:
+    match: httpdns.platform.dbankcloud.cn
+    policy: REJECT
+- domain:
+    match: httpdns.platform.dbankcloud.com
+    policy: REJECT
+- domain:
+    match: httpdns1.cc.cdnhwc5.com
+    policy: REJECT
+- domain:
+    match: doh.ptqy.gitv.tv
+    policy: REJECT
+- domain:
+    match: httpdns.baidu.com
+    policy: REJECT
+- domain:
+    match: httpsdns.baidu.com
+    policy: REJECT
+- domain:
+    match: httpdns.bcelive.com
+    policy: REJECT
+- domain:
+    match: httpdns.baidubce.com
+    policy: REJECT
+- domain:
+    match: dns.iqiyi.com
+    policy: REJECT
+- domain:
+    match: doh.iqiyi.com
+    policy: REJECT
+- domain:
+    match: dns.qiyipic.iqiyi.com
+    policy: REJECT
+- domain:
+    match: httpdns.n.shifen.com
+    policy: REJECT
+- domain:
+    match: dns.jd.com
+    policy: REJECT
+- domain:
+    match: dotserver.douyucdn.cn
+    policy: REJECT
+- domain:
+    match: hdns.ksyun.com
+    policy: REJECT
+- domain:
+    match: cdndns.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: hdns.k-dyn.com
+    policy: REJECT
+- domain:
+    match: kuaishou.httpdns.pro
+    policy: REJECT
+- domain:
+    match: httpdns.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: apidns.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: apidns-js.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: httpdns.meituan.com
+    policy: REJECT
+- domain:
+    match: httpdnsmultiapi.meituan.com
+    policy: REJECT
+- domain:
+    match: httpdnsmultiapivip.meituan.com
+    policy: REJECT
+- domain:
+    match: httpdns.music.163.com
+    policy: REJECT
+- domain:
+    match: httpdns.n.netease.com
+    policy: REJECT
+- domain:
+    match: httpdns-sdk.n.netease.com
+    policy: REJECT
+- domain:
+    match: httpdns.yunxindns.com
+    policy: REJECT
+- domain:
+    match: lofter.httpdns.c.163.com
+    policy: REJECT
+- domain:
+    match: music.httpdns.c.163.com
+    policy: REJECT
+- domain:
+    match: httpdns.zybang.com
+    policy: REJECT
+- domain:
+    match: httpdns.calorietech.com
+    policy: REJECT
+- domain:
+    match: dns.weibo.cn
+    policy: REJECT
+- domain:
+    match: hd.xiaojukeji.com
+    policy: REJECT
+- domain:
+    match: serveraddr.service.kugou.com
+    policy: REJECT
+- domain:
+    match: twns.p2ptun.qq.com
+    policy: REJECT
+- domain:
+    match: tp2p.kg.qq.com
+    policy: REJECT
+- domain:
+    match: httpdns.immomo.com
+    policy: REJECT
+- url_regex:
+    match: ^http://103\.44\.58\.64/md\?
+    policy: REJECT
+- url_regex:
+    match: ^http://cdn\.wup\.huya\.com(?::80)?/launch/queryHttpDns(?:\?|$)
+    policy: REJECT
+- url_regex:
+    match: ^http://103\.37\.155\.60/fetch(?:\?|$)
+    policy: REJECT
+- url_regex:
+    match: ^http://api\.weibo\.cn(?::80)?/\d+/httpdns/config(?:\?|$)
+    policy: REJECT
+- url_regex:
+    match: ^http://api\.weibo\.cn(?::80)?/httpdns/config(?:\?|$)
+    policy: REJECT
+- url_regex:
+    match: (?i)^http://(?:39\.156\.140\.30|39\.156\.140\.47|39\.156\.140\.245|42\.81\.232\.18|42\.187\.182\.106|42\.187\.182\.123|42\.187\.184\.154|43\.130\.30\.237|43\.130\.30\.240|43\.137\.153\.151|43\.137\.159\.31|43\.152\.112\.101|43\.153\.248\.120|60\.28\.172\.100|61\.151\.231\.157|101\.32\.104\.104|106\.39\.206\.21|106\.39\.206\.25|106\.39\.206\.70|111\.31\.201\.194|111\.31\.241\.76|111\.31\.241\.140|111\.206\.147\.156|111\.206\.147\.210|111\.206\.148\.27|116\.128\.177\.249|116\.130\.224\.150|116\.130\.224\.205|117\.185\.247\.73|123\.151\.48\.171|123\.151\.48\.193|123\.151\.48\.208|123\.151\.54\.50|180\.153\.202\.85|183\.192\.196\.31|203\.205\.129\.102|203\.205\.234\.132|220\.196\.159\.73|203\.107\.1\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)|186\.76\.76\.200|180\.76\.76\.200|101\.124\.19\.122|103\.224\.222\.208|119\.29\.29\.98|119\.29\.29\.99|59\.111\.239\.61|59\.111\.239\.62|115\.236\.121\.51|115\.236\.121\.195|39\.97\.130\.51|39\.97\.128\.148|103\.41\.167\.237|118\.89\.204\.198|182\.61\.194\.7|116\.85\.2\.41|116\.85\.3\.39|123\.207\.209\.142|139\.199\.240\.84|81\.71\.61\.216)(?::\d+)?(?:(?:/v?\d+)?/(?:sign_)?(?:(?:d|ss)[46]?|resolv(?:e)?)\?|/httpdns(?:/|\?))
+    policy: REJECT
