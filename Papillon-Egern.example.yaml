@@ -151,7 +151,7 @@ rules:
 - ip_cidr: {match: 223.6.6.6/32, policy: DIRECT, no_resolve: true}
 - domain: {match: dns.alidns.com, policy: DIRECT}
 - domain: {match: raw.githubusercontent.com, policy: 全球加速}
-- domain_suffix: {match: push.apple.com, policy: DIRECT}
+- domain_suffix: {match: push.apple.com, policy: 全球加速}
 - domain: {match: captive.apple.com, policy: DIRECT}
 - domain: {match: router.asus.com, policy: GoHome}
 - domain_suffix: {match: asusrouter.com, policy: GoHome}
